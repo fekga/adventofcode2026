@@ -1,0 +1,17 @@
+[project]
+name = "day03"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Gabor Fekete", email = "fekga@github.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+day03 = "day03:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
