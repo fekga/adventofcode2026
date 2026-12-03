@@ -8,6 +8,7 @@ def main() -> None:
         for x, c in enumerate(row):
             if c == "#":
                 grid[x, y] = c
+
     aligned = set()
     oriented = set()
     for a, b in combinations(grid, 2):
@@ -15,16 +16,13 @@ def main() -> None:
         bx, by = b
         dx, dy = bx - ax, by - ay
         rx, ry = -dy, dx
-        tx, ty = dy, -dx
 
-        is_aligned = any(p == 0 for p in (rx, ry, tx, ty))
+        is_aligned = any(p == 0 for p in (rx, ry))
         seen = aligned if is_aligned else oriented
 
         candidates = (
             (a, b, (ax - rx, ay - ry), (bx - rx, by - ry)),
             (a, b, (ax + rx, ay + ry), (bx + rx, by + ry)),
-            (a, b, (ax - tx, ay - ty), (bx - tx, by - ty)),
-            (a, b, (ax + tx, ay + ty), (bx + tx, by + ty)),
         )
         for k in candidates:
             if all(p in grid for p in k):
