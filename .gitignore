@@ -1,0 +1,5 @@
+.env
+.idea/**
+*.pyc
+.ruff_cache/**
+uv.lock
