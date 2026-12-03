@@ -4,6 +4,15 @@ from pathlib import Path
 import httpx
 from dotenv import load_dotenv
 
+
+from collections import *
+from heapq import *
+from functools import *
+from itertools import *
+import re
+from dataclasses import *
+
+
 load_dotenv()
 YEAR = os.environ.get("AOC_YEAR")
 SESSION = os.environ.get("AOC_SESSION")
@@ -31,11 +40,12 @@ def load(year=YEAR, day=None):
     if day_input.exists():
         return day_input.read_text()
 
-    url = f"https://adventofcode.com/days/day{day:02d}/input"
+    url = f"https://adventofcode.com/{year}/day/{day}/input"
 
     with httpx.Client(cookies={"session": SESSION}) as client:  # ty:ignore
         r = client.get(url)
         if r.status_code == 404:
+            print(r)
             raise NotTimeYet(f"{year=}, {day=}")
         try:
             r.raise_for_status()
