@@ -1,11 +1,6 @@
 from core import *
 
 
-class RegexEqual(str):
-    def __eq__(self, pattern):
-        return bool(re.search(pattern, self))
-
-
 @cache
 def bksp(number):
     s = str(number)[:-1]
@@ -41,19 +36,31 @@ def subt(number, a, b):
 
 
 def operator(button):
-    match button:
-        case cbksp if form := re.match(r"\[bksp\]", button):
-            return bksp
-        case cmul if form := re.match(r"\[\*(\d)\]", button):
-            return partial(mul, m=int(form.group(1)))
-        case cocto if form := re.match(r"\[oct\]", button):
-            return octo
-        case cdiv if form := re.match(r"\[/(\d)\]", button):
-            return partial(div, d=int(form.group(1)))
-        case cnum if form := re.match(r"\[(\d)\]", button):
-            return partial(app, v=int(form.group(1)))
-        case csubt if form := re.match(r"\[(\d)->(\d)\]", button):
-            return partial(subt, a=int(form.group(1)), b=int(form.group(2)))
+    if re.match(r"\[bksp\]", button):
+        return bksp
+    elif re.match(r"\[oct\]", button):
+        return octo
+    elif form := re.match(r"\[\*(\d)\]", button):
+        return partial(
+            mul,
+            m=int(form.group(1)),
+        )
+    elif form := re.match(r"\[/(\d)\]", button):
+        return partial(
+            div,
+            d=int(form.group(1)),
+        )
+    elif form := re.match(r"\[(\d)\]", button):
+        return partial(
+            app,
+            v=int(form.group(1)),
+        )
+    elif form := re.match(r"\[(\d)->(\d)\]", button):
+        return partial(
+            subt,
+            a=int(form.group(1)),
+            b=int(form.group(2)),
+        )
 
 
 def limit(f):
